@@ -1,98 +1,239 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import React from "react";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const categories = [
+  { id: 1, name: "Shoes", icon: "👟" },
+  { id: 2, name: "Phones", icon: "📱" },
+  { id: 3, name: "Fashion", icon: "👕" },
+  { id: 4, name: "Laptop", icon: "💻" },
+];
+
+const products = [
+  {
+    id: 1,
+    name: "Nike Shoes",
+    price: "$120",
+    image: "https://picsum.photos/200?1",
+  },
+  {
+    id: 2,
+    name: "iPhone",
+    price: "$999",
+    image: "https://picsum.photos/200?2",
+  },
+  {
+    id: 3,
+    name: "Headphones",
+    price: "$80",
+    image: "https://picsum.photos/200?3",
+  },
+];
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.hello}>👋 Hello</Text>
+          <Text style={styles.name}>Rajan</Text>
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <View style={styles.profile}>
+          <Ionicons name="person" size={28} color="#fff" />
+        </View>
+      </View>
+
+      {/* Search */}
+      <View style={styles.searchContainer}>
+        <Ionicons name="search" size={20} color="gray" />
+        <TextInput
+          placeholder="Search products..."
+          style={styles.input}
+        />
+      </View>
+
+      {/* Banner */}
+      <View style={styles.banner}>
+        <Text style={styles.bannerTitle}>🔥 Summer Sale</Text>
+        <Text style={styles.bannerText}>
+          Up to 50% OFF on selected items
+        </Text>
+      </View>
+
+      {/* Categories */}
+      <Text style={styles.sectionTitle}>Categories</Text>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        {categories.map((item) => (
+          <View key={item.id} style={styles.categoryCard}>
+            <Text style={styles.categoryIcon}>{item.icon}</Text>
+            <Text>{item.name}</Text>
+          </View>
+        ))}
+      </ScrollView>
+
+      {/* Products */}
+      <Text style={styles.sectionTitle}>Popular Products</Text>
+
+      <View style={styles.products}>
+        {products.map((item) => (
+          <View key={item.id} style={styles.card}>
+            <Image
+              source={{ uri: item.image }}
+              style={styles.image}
+            />
+
+            <Text style={styles.productName}>{item.name}</Text>
+
+            <Text style={styles.price}>{item.price}</Text>
+
+            <View style={styles.rating}>
+              <Ionicons name="star" size={16} color="#FFD700" />
+              <Text>4.8</Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F6FA",
+    padding: 20,
   },
-  stepContainer: {
-    gap: 8,
+
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 40,
+    marginBottom: 20,
+  },
+
+  hello: {
+    fontSize: 18,
+    color: "gray",
+  },
+
+  name: {
+    fontSize: 28,
+    fontWeight: "bold",
+  },
+
+  profile: {
+    backgroundColor: "#6C63FF",
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  searchContainer: {
+    backgroundColor: "#fff",
+    borderRadius: 15,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 15,
+    height: 55,
+    elevation: 4,
+    marginBottom: 20,
+  },
+
+  input: {
+    marginLeft: 10,
+    flex: 1,
+  },
+
+  banner: {
+    backgroundColor: "#6C63FF",
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 25,
+  },
+
+  bannerTitle: {
+    color: "#fff",
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+
+  bannerText: {
+    color: "#fff",
+    marginTop: 8,
+  },
+
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 15,
+  },
+
+  categoryCard: {
+    width: 90,
+    height: 90,
+    backgroundColor: "#fff",
+    borderRadius: 15,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 15,
+    elevation: 4,
+  },
+
+  categoryIcon: {
+    fontSize: 30,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  products: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+
+  card: {
+    width: "48%",
+    backgroundColor: "#fff",
+    borderRadius: 15,
+    padding: 10,
+    marginBottom: 20,
+    elevation: 5,
+  },
+
+  image: {
+    width: "100%",
+    height: 120,
+    borderRadius: 12,
+  },
+
+  productName: {
+    marginTop: 10,
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+
+  price: {
+    color: "#6C63FF",
+    fontWeight: "bold",
+    marginTop: 5,
+  },
+
+  rating: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 8,
+    gap: 5,
   },
 });
